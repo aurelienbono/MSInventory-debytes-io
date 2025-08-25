@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'drf_spectacular', 
     'core',
     'customer',
+    'inventory',
     'rest_framework_simplejwt', 
 
 ]

@@ -26,6 +26,7 @@ from rest_framework_simplejwt.views import (
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('customer/', include("customer.urls")),
+    path('inventory/', include("inventory.urls")),
 
         # YOUR PATTERNS
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
