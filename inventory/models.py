@@ -69,6 +69,7 @@ class StockMove(models.Model):
 
 
 class InventoryLevel(models.Model):
+    id = models.UUIDField(primary_key=True, null=False ,default=uuid4, editable=False,  )
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     qty = models.PositiveIntegerField(default=0)

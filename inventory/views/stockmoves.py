@@ -3,7 +3,6 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
-
 from ..models import  *
 from ..serializers import *
 from django.shortcuts import get_object_or_404
@@ -47,16 +46,25 @@ class StockMoveListCreateAPIView(APIView):
         if serializer.is_valid():
             try:
                 stock_move = serializer.save()
-                return Response(StockMoveSerializer(stock_move).data, status=status.HTTP_201_CREATED)
-            except Exception as e:
-                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                InventoryLevel.update_level(stock_move)
+                stock_data = StockMoveSerializer(stock_move).data 
+                content = {"message":"Create a new StockMove successfull", 'data':stock_data}
+                return Response(data=content, status=status.HTTP_201_CREATED)
+            
+            except ValueError as e: 
+                stock_move.delete()
+                return Response({"message": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+            except Exception as e:  
+                return Response({"message": f"Erreur serveur: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class StockMoveDetailAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
-    def get_object(self, pk):
-        return get_object_or_404(StockMove, pk=pk)
+    def get_object(self, id):
+        return get_object_or_404(StockMove, id=id)
 
     @extend_schema(
         tags=['StockMove'],
@@ -69,8 +77,8 @@ class StockMoveDetailAPIView(APIView):
         }
     )
 
-    def get(self, request, pk):
-        move = self.get_object(pk)
+    def get(self, request, id):
+        move = self.get_object(id)
         serializer = StockMoveSerializer(move)
         return Response(serializer.data)
 
@@ -87,8 +95,8 @@ class StockMoveDetailAPIView(APIView):
         }
     )
 
-    def put(self, request, pk):
-        move = self.get_object(pk)
+    def put(self, request, id):
+        move = self.get_object(id)
         serializer = StockMoveSerializer(move, data=request.data, partial=True)
         if serializer.is_valid():
             try:
@@ -107,7 +115,7 @@ class StockMoveDetailAPIView(APIView):
             404: {'properties': {'Message': {'type': 'string', 'example': 'Object does not exist.'}}}
         }
     )
-    def delete(self, request, pk):
-        move = self.get_object(pk)
+    def delete(self, request, id):
+        move = self.get_object(id)
         move.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

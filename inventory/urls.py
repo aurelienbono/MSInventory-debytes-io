@@ -12,7 +12,9 @@ urlpatterns = [
 
 
     path('stock-moves/', views.StockMoveListCreateAPIView.as_view(), name='stockmove-list-create'),
-    path('stock-moves/<int:pk>/', views.StockMoveDetailAPIView.as_view(), name='stockmove-detail'),
+    path('stock-moves/<str:id>/', views.StockMoveDetailAPIView.as_view(), name='stockmove-detail'),
 
+    path('inventory-levels/', views.InventoryLevelListAPIView.as_view(), name='inventorylevel-list'),
+    path('inventory-levels/<int:pk>/', views.InventoryLevelDetailAPIView.as_view(), name='inventorylevel-detail'),
  
 ]

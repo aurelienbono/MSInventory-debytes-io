@@ -16,3 +16,10 @@ class StockMoveSerializer(serializers.ModelSerializer):
     class Meta:
         model = StockMove
         fields = '__all__'
+
+
+
+class InventoryLevelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InventoryLevel
+        fields = '__all__'
