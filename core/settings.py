@@ -26,7 +26,14 @@ SECRET_KEY = 'django-insecure-+^9ug(km+30mn#p&rppztuat(8@z*hvb$5g0@+3^l-iecijv4b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+
 
 
 # Application definition
@@ -41,6 +48,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular', 
     'core',
+    'corsheaders',
     'customer',
     'inventory',
     'rest_framework_simplejwt', 
@@ -48,6 +56,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
