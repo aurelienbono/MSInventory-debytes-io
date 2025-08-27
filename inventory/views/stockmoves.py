@@ -7,7 +7,7 @@ from ..models import  *
 from ..serializers import *
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
-
+ 
 class StockMoveListCreateAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -119,3 +119,7 @@ class StockMoveDetailAPIView(APIView):
         move = self.get_object(id)
         move.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+
+
