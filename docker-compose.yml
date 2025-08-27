@@ -7,11 +7,11 @@ services:
       POSTGRES_USER: dima
       POSTGRES_PASSWORD: dima
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   msinventory:
     build: .
-    command: gunicorn core.wsgi:application --bind 0.0.0.0:8000
+    command: sh -c "python manage.py makemigrations core customer inventory && python manage.py migrate && gunicorn core.wsgi:application --bind 0.0.0.0:8000"
     volumes:
       - .:/app
     ports:
